@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack Lite - Мониторинг здоровья</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <h1>HealthTrack Lite</h1>
+                <p>Система мониторинга здоровья в реальном времени</p>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <section class="video-section">
+                <div class="video-container">
+                    <video id="video" playsinline></video>
+                    <div class="video-overlay">
+                        <button id="startBtn" class="control-btn">
+                            <span class="btn-icon">🎥</span>
+                            <span class="btn-text">Включить камеру</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="metrics-section">
+                <div class="metrics-header">
+                    <h2><span class="icon">📊</span> Показатели здоровья</h2>
+                    <div class="status-indicator" id="statusIndicator"></div>
+                </div>
+
+                <div class="metrics-grid" id="metrics">
+                    <!-- Пульс -->
+<div class="metric-card pulse" data-key="1">
+                        <div class="metric-icon">❤️</div>
+                        <h3>Частота сердечных сокращений</h3>
+                    <p class="metric-value" id="pulseValue">--</p>
+                    <p class="metric-status">Ожидание данных...</p>
+                    <p class="metric-countdown" id="heartrateCountdown"></p>
+                </div>
+
+                <!-- Осанка -->
+<div class="metric-card posture" data-key="2">
+                    <div class="metric-icon">🧍</div>
+                    <h3>Положение тела</h3>
+                    <p class="metric-value" id="postureValue">--</p>
+                    <p class="metric-status">Анализ...</p>
+                </div>
+
+                    <!-- Баланс плеч -->
+<div class="metric-card shoulder-balance" data-key="3">
+                        <div class="metric-icon">⚖️</div>
+                        <h3>Симметрия плеч</h3>
+                    <p class="metric-value" id="shoulderBalanceValue">--</p>
+                    <p class="metric-status">Ожидание данных...</p>
+                    <p class="metric-countdown" id="shoulderbalanceCountdown"></p>
+                </div>
+
+                <!-- Глаза -->
+<div class="metric-card eyes" data-key="4">
+                    <div class="metric-icon">👀</div>
+                    <h3>Состояние глаз</h3>
+                    <p class="metric-value" id="eyesValue">--</p>
+                    <p class="metric-status">Норма</p>
+                </div>
+
+                    <!-- Стресс -->
+<div class="metric-card stress" data-key="5">
+                        <div class="metric-icon">🧠</div>
+                        <h3>Уровень стресса</h3>
+                    <p class="metric-value" id="stressValue">--</p>
+                    <p class="metric-status">Расчет...</p>
+                    <p class="metric-countdown" id="stressCountdown"></p>
+                </div>
+
+                <!-- Усталость -->
+<div class="metric-card fatigue" data-key="6">
+                    <div class="metric-icon">😴</div>
+                    <h3>Уровень усталости</h3>
+                    <p class="metric-value" id="fatigueIndexValue">--</p>
+                    <p class="metric-status">Расчет...</p>
+                </div>
+
+                    <!-- Моргание -->
+<div class="metric-card eye" data-key="7">
+                        <div class="metric-icon">👁</div>
+                        <h3>Частота морганий</h3>
+                    <p class="metric-value" id="blinkRateValue">--</p>
+                    <p class="metric-status">Расчет...</p>
+                    <p class="metric-countdown" id="blinkrateCountdown"></p>
+                </div>
+
+                <!-- Дыхание -->
+<div class="metric-card respiration" data-key="8">
+                    <div class="metric-icon">🌬️</div>
+                    <h3>Частота дыхания</h3>
+                    <p class="metric-value" id="respirationValue">--</p>
+                    <p class="metric-status">Расчет...</p>
+                </div>
+
+                    <!-- Эмоции -->
+<div class="metric-card emotion" data-key="9">
+                        <div class="metric-icon">😊</div>
+                        <h3>Эмоциональное состояние</h3>
+                    <p class="metric-value" id="emotionValue">--</p>
+                    <p class="metric-status">Анализ...</p>
+                    <p class="metric-countdown" id="emotionalbalanceCountdown"></p>
+                </div>
+
+                <!-- Когнитивная нагрузка -->
+<div class="metric-card cognitive" data-key="0">
+                    <div class="metric-icon">🧠</div>
+                    <h3>Умственная нагрузка</h3>
+                    <p class="metric-value" id="cognitiveValue">--</p>
+                    <p class="metric-status">Анализ...</p>
+                </div>
+                </div>
+            </section>
+    
+    </section>
+</main>
+
+<footer class="app-footer">
+    <p>Система HealthTrack Lite © 2025 | Для корректной работы требуется доступ к камере</p>
+    <p style="font-size: x-small; color: gray; margin-top: 10px;">
+        Точность всех показателей не превышает 80%. Информация, представленная на сайте, носит исключительно профилактический характер и не может быть использована для постановки диагноза или назначения лечения. Всегда обращайтесь за медицинской помощью к квалифицированному специалисту
+    </p>
+</footer>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+<div id="notifications" style="position:fixed; top:20px; right:20px; z-index:1000;"></div>
+
+    <div id="videoOverlay" class="video-overlay hidden">
+        <video id="secretVideo" controls autoplay></video>
+        <button id="closeVideoBtn" class="control-btn">Закрыть</button>
+    </div>
+</body>
+</html>

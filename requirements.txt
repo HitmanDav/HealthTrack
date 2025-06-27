@@ -1,0 +1,8 @@
+Django==5.2.3
+channels==4.0.0
+daphne==4.2.0
+opencv-python
+numpy
+mediapipe
+scipy
+scikit-learn
