@@ -70,14 +70,17 @@ class HealthMonitor {
         overlay.style.padding = "20px";
         
         // Проверяем доступность видеофайлов
+        console.log("Available videos:", this.videoFiles);  // Для отладки
+        
         if (this.videoFiles.length === 0) {
             console.error("No video files available");
             return;
         }
         
         const randomIndex = Math.floor(Math.random() * this.videoFiles.length);
-        const videoPath = "/static/videos/" + this.videoFiles[randomIndex];
-        console.log("Attempting to play:", videoPath); // Для отладки
+        const videoFile = this.videoFiles[randomIndex];
+        const videoPath = "/static/videos/" + videoFile;
+        console.log("Selected video:", videoPath);  // Для отладки
         
         video.src = videoPath;
         overlay.classList.remove('hidden');
@@ -140,6 +143,7 @@ class HealthMonitor {
         this.isMonitoring = false;
         this.stopFrameCapture();
 
+        // Явно отключите WebSocket
         if (this.socket) {
             this.socket.close();
             this.socket = null;
